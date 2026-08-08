@@ -48,9 +48,8 @@ function standingsFilter(obj) {
 
 function topGoalScorersFilter(obj) {
   return {
+    crest: obj.team.crest,
     playerName: obj.player.name,
-    teamName: obj.team.shortName,
-    teamCrest: obj.team.crest,
     goals: obj.goals,
     penalties: obj.penalties ?? 0,
   };
@@ -82,6 +81,7 @@ app.get("/", async (req, res) => {
 });
 
 app.get("/todaysMatches", async (req, res) => {
+  console.log("GET /todaysMatches");
   try {
     const cache = getCache("todays-matches");
     if (cache) {
@@ -105,6 +105,7 @@ app.get("/todaysMatches", async (req, res) => {
 });
 
 app.get("/fixtures", async (req, res) => {
+  console.log("GET /fixtures");
   try {
     const cache = getCache("fixtures");
     if (cache) {
@@ -112,7 +113,7 @@ app.get("/fixtures", async (req, res) => {
       res.json(cache.data);
     } else {
       const matchesRequest = await api.get("/competitions/PL/matches", {
-        params: { status: "SCHEDULED" },
+        params: { status: "SCHEDULED"},
       });
       const matchesResponse = matchesRequest.data.matches;
       const data = matchesResponse.map(matchesFilter);
@@ -127,6 +128,7 @@ app.get("/fixtures", async (req, res) => {
 });
 
 app.get("/results", async (req, res) => {
+  console.log("GET /results");
   try {
     const cache = getCache("results");
     if (cache) {
@@ -134,7 +136,7 @@ app.get("/results", async (req, res) => {
       res.json(cache.data);
     } else {
       const matchesRequest = await api.get("/competitions/PL/matches", {
-        params: { status: "FINISHED" },
+        params: { status: "FINISHED", season: 2025},
       });
       const matchesResponse = matchesRequest.data.matches;
       const data = matchesResponse.map(matchesFilter);
@@ -149,13 +151,14 @@ app.get("/results", async (req, res) => {
 });
 
 app.get("/standings", async (req, res) => {
+  console.log("GET /standings");
   try {
     const cache = getCache("standings");
     if (cache) {
       console.log("cache is available");
       res.json(cache.data);
     } else {
-      const standingsRequest = await api.get("/competitions/PL/standings");
+      const standingsRequest = await api.get("/competitions/PL/standings",{params:{"season": 2026}});
       const standingsResponse = standingsRequest.data.standings[0].table;
       const data = standingsResponse.map(standingsFilter);
       console.log("no cache");
@@ -169,13 +172,14 @@ app.get("/standings", async (req, res) => {
 });
 
 app.get("/topGoalScorers", async (req, res) => {
+  console.log("GET /topGoalScorers");
   try {
     const cache = getCache("top-goal-scorers");
     if (cache) {
       console.log("cache is available");
       res.json(cache.data);
     } else {
-      const topGoalScorersRequest = await api.get("/competitions/PL/scorers");
+      const topGoalScorersRequest = await api.get("/competitions/PL/scorers", {params:{ season: 2025}});
       const topGoalScorersResponse = topGoalScorersRequest.data.scorers;
       const data = topGoalScorersResponse.map(topGoalScorersFilter);
       console.log("no cache");

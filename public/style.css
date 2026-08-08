@@ -12,8 +12,18 @@
   height: 5vh;
 }
 
-.todays-matches-item {
+.match-card{
   list-style-type: none;
+  padding: 0%;
+  margin: 0%;
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  height: 5vh;
+}
+
+.top-goal-scorers-item{
+    list-style-type: none;
   padding: 0%;
   margin: 0%;
   display: flex;

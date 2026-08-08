@@ -19,22 +19,82 @@
         </div>
         <div id="matches-content">
           <ul id="todays-matches"></ul>
-          <div id="fixtures"></div>
+          <ul id="fixtures"></ul>
           <ul id="results"></ul>
         </div>
       </div>
       <div id="competition">
         <div id="competition-buttons">
           <button id="standings-btn">Standings</button>
-          <button id="top-goal-scorers">Top goal scorers</button>
+          <button id="top-goal-scorers-btn">Top goal scorers</button>
         </div>
         <div id="competition-content">
           <ul id="standings"></ul>
-          <%= standings %>
-          <div id="top-goal-scorers"></div>
+          <ul id="top-goal-scorers"></ul>
         </div>
       </div>
     </div>
+    <script>
+      function parseStandingsJSON(jsonResponse) {
+        document.querySelectorAll(".standings-item").forEach((item) => item.remove());
+        document.querySelectorAll("top-goal-scorers-item").forEach((item) => item.remove());
+        jsonResponse.forEach((team) => {
+          const teamCard = document.createElement("li");
+          teamCard.classList.add("standings-item");
+          document.getElementById("standings").appendChild(teamCard);
+
+          const crest = teamCard.appendChild(document.createElement("img"));
+          crest.classList.add("crest");
+
+          const position = teamCard.appendChild(document.createElement("p"));
+          position.classList.add("position");
+
+          const name = teamCard.appendChild(document.createElement("p"));
+          name.classList.add("name");
+
+          const played = teamCard.appendChild(document.createElement("p"));
+          played.classList.add("played");
+
+          const won = teamCard.appendChild(document.createElement("p"));
+          won.classList.add("won");
+
+          const draw = teamCard.appendChild(document.createElement("p"));
+          draw.classList.add("draw");
+
+          const lost = teamCard.appendChild(document.createElement("p"));
+          lost.classList.add("lost");
+
+          const goalsFor = teamCard.appendChild(document.createElement("p"));
+          goalsFor.classList.add("goalsFor");
+
+          const goalsAgainst = teamCard.appendChild(document.createElement("p"));
+          goalsAgainst.classList.add("goalsAgainst");
+
+          const goalDifference = teamCard.appendChild(document.createElement("p"));
+          goalDifference.classList.add("goalDifference");
+
+          const points = teamCard.appendChild(document.createElement("p"));
+          points.classList.add("points");
+
+          crest.setAttribute("src", team.crest);
+          position.innerText = team.position;
+          name.innerText = team.team;
+          played.innerText = team.playedGames;
+          won.innerText = team.won;
+          draw.innerText = team.draw;
+          lost.innerText = team.lost;
+          goalsFor.innerText = team.goalsFor;
+          goalsAgainst.innerText = team.goalsAgainst;
+          goalDifference.innerText = team.goalDifference;
+          points.innerText = team.points;
+        });
+      }
+
+      const standingsResponse = <%- standings %>;
+      console.log("standingsResponse:", standingsResponse);
+      console.log("standings response parsed inside index.ejs");
+      parseStandingsJSON(standingsResponse);
+    </script>
     <script src="/script.js"></script>
   </body>
 </html>

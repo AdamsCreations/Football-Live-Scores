@@ -1,7 +1,7 @@
 function parseTodaysMatchesJSON(jsonResponse) {
-  document
-    .querySelectorAll(".todays-matches-item")
-    .forEach((item) => item.remove());
+  document.querySelectorAll(".todays-matches-item").forEach((item) => item.remove());
+  document.querySelectorAll(".results-item").forEach((item) => item.remove());
+  document.querySelectorAll(".fixtures-item").forEach((item) => item.remove());
   jsonResponse.forEach((match) => {
     const matchCard = document.createElement("li");
     matchCard.classList.add("todays-matches-item");
@@ -44,18 +44,119 @@ function parseTodaysMatchesJSON(jsonResponse) {
   });
 }
 
+function parseResultsJSON(jsonResponse) {
+  document.querySelectorAll(".todays-matches-item").forEach((item) => item.remove());
+  document.querySelectorAll(".results-item").forEach((item) => item.remove());
+  document.querySelectorAll(".fixtures-item").forEach((item) => item.remove());
+  jsonResponse.forEach((result) => {
+    const matchCard = document.createElement("li");
+    matchCard.classList.add("results-item");
+    matchCard.classList.add("match-card")
+    document.getElementById("results").appendChild(matchCard);
+
+    const date = matchCard.appendChild(document.createElement("p"));
+    date.classList.add("date");
+
+    const homeTeamCrest = matchCard.appendChild(document.createElement("img"));
+    homeTeamCrest.classList.add("homeTeamCrest");
+
+    const homeTeamName = matchCard.appendChild(document.createElement("p"));
+    homeTeamName.classList.add("homeTeamName");
+
+    const homeTeamScore = matchCard.appendChild(document.createElement("p"));
+    homeTeamScore.classList.add("homeTeamScore");
+
+    const awayTeamCrest = matchCard.appendChild(document.createElement("img"));
+    awayTeamCrest.classList.add("awayTeamCrest");
+
+    const awayTeamName = matchCard.appendChild(document.createElement("p"));
+    awayTeamName.classList.add("awayTeamName");
+
+    const awayTeamScore = matchCard.appendChild(document.createElement("p"));
+    awayTeamScore.classList.add("awayTeamScore");
+
+    date.innerText = new Date(result.utcDate).toLocaleDateString("en-US",{
+      year: "numeric",
+      weekday: "short",
+      day:"numeric"
+    })
+    homeTeamCrest.setAttribute("src", result.homeTeamCrest);
+    homeTeamName.innerText = result.homeTeamName;
+    homeTeamScore.innerText = result.homeScore;
+    awayTeamCrest.setAttribute("src", result.awayTeamCrest);
+    awayTeamName.innerText = result.awayTeamName;
+    awayTeamScore.innerText = result.awayScore;
+  });
+}
+
+function parseFixturesJSON(jsonResponse) {
+  document.querySelectorAll(".todays-matches-item").forEach((item) => item.remove());
+  document.querySelectorAll(".results-item").forEach((item) => item.remove());
+  document.querySelectorAll(".fixtures-item").forEach((item) => item.remove());
+  jsonResponse.forEach((fixture) => {
+    const matchCard = document.createElement("li");
+    matchCard.classList.add("fixtures-item");
+    matchCard.classList.add("match-card")
+    document.getElementById("fixtures").appendChild(matchCard);
+
+    const date = matchCard.appendChild(document.createElement("p"));
+    date.classList.add("date");
+
+    const time = matchCard.appendChild(document.createElement("p"));
+    time.classList.add("time");
+
+    const homeTeamCrest = matchCard.appendChild(document.createElement("img"));
+    homeTeamCrest.classList.add("homeTeamCrest");
+
+    const homeTeamName = matchCard.appendChild(document.createElement("p"));
+    homeTeamName.classList.add("homeTeamName");
+
+    const homeTeamScore = matchCard.appendChild(document.createElement("p"));
+    homeTeamScore.classList.add("homeTeamScore");
+
+    const awayTeamCrest = matchCard.appendChild(document.createElement("img"));
+    awayTeamCrest.classList.add("awayTeamCrest");
+
+    const awayTeamName = matchCard.appendChild(document.createElement("p"));
+    awayTeamName.classList.add("awayTeamName");
+
+    const awayTeamScore = matchCard.appendChild(document.createElement("p"));
+    awayTeamScore.classList.add("awayTeamScore");
+
+    date.innerText = new Date(fixture.utcDate).toLocaleDateString("en-US",{
+      year: "numeric",
+      weekday: "short",
+      day:"numeric"
+    })
+
+    time.innerText = new Date(fixture.utcDate).toLocaleString("en-US", {
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+
+    });
+    homeTeamCrest.setAttribute("src", fixture.homeTeamCrest);
+    homeTeamName.innerText = fixture.homeTeamName;
+    homeTeamScore.innerText = fixture.homeScore;
+    awayTeamCrest.setAttribute("src", fixture.awayTeamCrest);
+    awayTeamName.innerText = fixture.awayTeamName;
+    awayTeamScore.innerText = fixture.awayScore;
+  });
+}
+
 function parseStandingsJSON(jsonResponse) {
   document.querySelectorAll(".standings-item").forEach((item) => item.remove());
+  document.querySelectorAll(".top-goal-scorers-item").forEach((item) => item.remove());
   jsonResponse.forEach((team) => {
     const teamCard = document.createElement("li");
     teamCard.classList.add("standings-item");
     document.getElementById("standings").appendChild(teamCard);
 
-    const crest = teamCard.appendChild(document.createElement("img"));
-    crest.classList.add("crest");
-
     const position = teamCard.appendChild(document.createElement("p"));
     position.classList.add("position");
+
+    const crest = teamCard.appendChild(document.createElement("img"));
+    crest.classList.add("crest");
 
     const name = teamCard.appendChild(document.createElement("p"));
     name.classList.add("name");
@@ -84,8 +185,8 @@ function parseStandingsJSON(jsonResponse) {
     const points = teamCard.appendChild(document.createElement("p"));
     points.classList.add("points");
 
-    crest.setAttribute("src", team.crest);
     position.innerText = team.position;
+    crest.setAttribute("src", team.crest);
     name.innerText = team.team;
     played.innerText = team.playedGames;
     won.innerText = team.won;
@@ -95,7 +196,36 @@ function parseStandingsJSON(jsonResponse) {
     goalsAgainst.innerText = team.goalsAgainst;
     goalDifference.innerText = team.goalDifference;
     points.innerText = team.points;
+
+    console.log("Standings parsed in script.js");
   });
+}
+
+function parseTopGoalScorersJSON(jsonResponse){
+  document.querySelectorAll(".standings-item").forEach((item) => item.remove());
+  document.querySelectorAll(".top-goal-scorers-item").forEach((item) => item.remove());
+  jsonResponse.forEach(player => {
+    const playerCard = document.createElement("li");
+    playerCard.classList.add("top-goal-scorers-item");
+    document.getElementById("top-goal-scorers").appendChild(playerCard);
+
+    const crest = playerCard.appendChild(document.createElement("img"));
+    crest.classList.add("team-crest");
+
+    const playerName = playerCard.appendChild(document.createElement("p"));
+    playerName.classList.add("player-name");
+
+    const goals = playerCard.appendChild(document.createElement("p"));
+    goals.classList.add("goals");
+
+    const penalties = playerCard.appendChild(document.createElement("p"));
+    penalties.classList.add("penalties");
+
+    crest.setAttribute("src", player.crest);
+    playerName.innerText = player.playerName;
+    goals.innerText = player.goals;
+    penalties.innerText = player.penalties;
+  })
 }
 
 async function getTodaysMatches() {
@@ -112,11 +242,10 @@ async function getTodaysMatches() {
 
 async function getFixtures() {
   try {
-    const request = await fetch("/fixtures", {
-      headers: { "x-localDate": new Date().toLocaleDateString("en-CA") },
-    });
+    const request = await fetch("/fixtures");
     const response = await request.json();
     console.log(response);
+    parseFixturesJSON(response);
   } catch (error) {
     console.log(error.message);
   }
@@ -124,14 +253,12 @@ async function getFixtures() {
 
 async function getResults() {
   try {
-    const request = await fetch("/results", {
-      headers: { "x-localDate": new Date().toLocaleDateString("en-CA") },
-    });
+    const request = await fetch("/results");
     const response = await request.json();
     console.log(response);
-    parseResults(response);
+    parseResultsJSON(response);
   } catch (error) {
-    console.log(error.message);
+    console.log("get results error: " + error.message);
   }
 }
 
@@ -151,11 +278,11 @@ async function getTopGoalScorers() {
     const request = await fetch("/topGoalScorers");
     const response = await request.json();
     console.log(response);
+    parseTopGoalScorersJSON(response)
   } catch (error) {
     console.log(error.message);
   }
 }
-
 getTodaysMatches();
 setInterval(getTodaysMatches, 60000);
 setInterval(getStandings, 60000);
@@ -173,5 +300,5 @@ document
   .addEventListener("click", getStandings);
 
 document
-  .getElementById("top-goal-scorers")
+  .getElementById("top-goal-scorers-btn")
   .addEventListener("click", getTopGoalScorers);
