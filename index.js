@@ -90,7 +90,7 @@ app.get("/todaysMatches", async (req, res) => {
     } else {
       const localDate = req.headers["x-localDate"] || today;
       const matchesRequest = await api.get("/competitions/PL/matches", {
-        params: { dateFrom: testDate, dateTo: testDate },
+        params: { dateFrom: today, dateTo: today },
       });
       const matchesResponse = matchesRequest.data.matches;
       const data = matchesResponse.map(matchesFilter);
@@ -136,7 +136,7 @@ app.get("/results", async (req, res) => {
       res.json(cache.data);
     } else {
       const matchesRequest = await api.get("/competitions/PL/matches", {
-        params: { status: "FINISHED", season: 2025},
+        params: { status: "FINISHED"},
       });
       const matchesResponse = matchesRequest.data.matches;
       const data = matchesResponse.map(matchesFilter);
@@ -179,7 +179,7 @@ app.get("/topGoalScorers", async (req, res) => {
       console.log("cache is available");
       res.json(cache.data);
     } else {
-      const topGoalScorersRequest = await api.get("/competitions/PL/scorers", {params:{ season: 2025}});
+      const topGoalScorersRequest = await api.get("/competitions/PL/scorers");
       const topGoalScorersResponse = topGoalScorersRequest.data.scorers;
       const data = topGoalScorersResponse.map(topGoalScorersFilter);
       console.log("no cache");

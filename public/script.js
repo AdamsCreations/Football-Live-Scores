@@ -1,7 +1,20 @@
+
+var matchesPanelFlag = true;
+var competitionPanelFlag = true;
+
 function parseTodaysMatchesJSON(jsonResponse) {
+  matchesPanelFlag = true;
+  console.log("matches flag true");
   document.querySelectorAll(".todays-matches-item").forEach((item) => item.remove());
+  document.querySelectorAll(".no-card-content-panel1").forEach((item) => item.remove());
   document.querySelectorAll(".results-item").forEach((item) => item.remove());
   document.querySelectorAll(".fixtures-item").forEach((item) => item.remove());
+  if (Array.isArray(jsonResponse) && jsonResponse.length === 0){
+    const noCardContent = document.createElement("p")
+    noCardContent.classList.add("no-card-content-panel1");
+    noCardContent.innerText = "No matches for today.";
+    document.getElementById("todays-matches").appendChild(noCardContent);
+  }
   jsonResponse.forEach((match) => {
     const matchCard = document.createElement("li");
     matchCard.classList.add("todays-matches-item");
@@ -45,9 +58,20 @@ function parseTodaysMatchesJSON(jsonResponse) {
 }
 
 function parseResultsJSON(jsonResponse) {
+  matchesPanelFlag = false;
+  console.log("matches flag false");
   document.querySelectorAll(".todays-matches-item").forEach((item) => item.remove());
+  document.querySelectorAll(".no-card-content-panel1").forEach((item) => item.remove());
   document.querySelectorAll(".results-item").forEach((item) => item.remove());
   document.querySelectorAll(".fixtures-item").forEach((item) => item.remove());
+
+  if (Array.isArray(jsonResponse) && jsonResponse.length === 0){
+    const noCardContent = document.createElement("p")
+    noCardContent.classList.add("no-card-content-panel1");
+    noCardContent.innerText = "No Results";
+    document.getElementById("results").appendChild(noCardContent);
+  }
+
   jsonResponse.forEach((result) => {
     const matchCard = document.createElement("li");
     matchCard.classList.add("results-item");
@@ -90,9 +114,20 @@ function parseResultsJSON(jsonResponse) {
 }
 
 function parseFixturesJSON(jsonResponse) {
+  matchesPanelFlag = false;
+  console.log("matches flag false");
   document.querySelectorAll(".todays-matches-item").forEach((item) => item.remove());
+  document.querySelectorAll(".no-card-content-panel1").forEach((item) => item.remove());
   document.querySelectorAll(".results-item").forEach((item) => item.remove());
   document.querySelectorAll(".fixtures-item").forEach((item) => item.remove());
+
+  if (Array.isArray(jsonResponse) && jsonResponse.length === 0){
+    const noCardContent = document.createElement("p")
+    noCardContent.classList.add("no-card-content-panel1");
+    noCardContent.innerText = "No upcomming fixtures.";
+    document.getElementById("fixtures").appendChild(noCardContent);
+  }
+
   jsonResponse.forEach((fixture) => {
     const matchCard = document.createElement("li");
     matchCard.classList.add("fixtures-item");
@@ -145,8 +180,17 @@ function parseFixturesJSON(jsonResponse) {
 }
 
 function parseStandingsJSON(jsonResponse) {
+  competitionPanelFlag = true;
+  console.log("competition flag true");
   document.querySelectorAll(".standings-item").forEach((item) => item.remove());
+  document.querySelectorAll(".no-card-content-panel2").forEach((item) => item.remove());
   document.querySelectorAll(".top-goal-scorers-item").forEach((item) => item.remove());
+  if (Array.isArray(jsonResponse) && jsonResponse.length === 0){
+    const noCardContent = document.createElement("p")
+    noCardContent.classList.add("no-card-content-panel2");
+    noCardContent.innerText = "Standing Unavilable";
+    document.getElementById("standings").appendChild(noCardContent);
+  }
   jsonResponse.forEach((team) => {
     const teamCard = document.createElement("li");
     teamCard.classList.add("standings-item");
@@ -202,8 +246,19 @@ function parseStandingsJSON(jsonResponse) {
 }
 
 function parseTopGoalScorersJSON(jsonResponse){
+  competitionPanelFlag = false;
+  console.log("competition flag false");
   document.querySelectorAll(".standings-item").forEach((item) => item.remove());
+  document.querySelectorAll(".no-card-content-panel2").forEach((item) => item.remove());
   document.querySelectorAll(".top-goal-scorers-item").forEach((item) => item.remove());
+
+  if (Array.isArray(jsonResponse) && jsonResponse.length === 0){
+    const noCardContent = document.createElement("p")
+    noCardContent.classList.add("no-card-content-panel2");
+    noCardContent.innerText = "Unavialable";
+    document.getElementById("top-goal-scorers").appendChild(noCardContent);
+  }
+
   jsonResponse.forEach(player => {
     const playerCard = document.createElement("li");
     playerCard.classList.add("top-goal-scorers-item");
@@ -283,9 +338,20 @@ async function getTopGoalScorers() {
     console.log(error.message);
   }
 }
+
 getTodaysMatches();
-setInterval(getTodaysMatches, 60000);
-setInterval(getStandings, 60000);
+setInterval(function(){
+  const todaysMatches = setInterval(getTodaysMatches, 60000);
+  const standings = setInterval(getStandings, 60000);
+
+  if(matchesPanelFlag == false){
+    clearInterval(todaysMatches);
+  }
+  if(competitionPanelFlag = false){
+    clearInterval(standings)
+  }
+}, 60000)
+
 
 document
   .getElementById("todays-matches-btn")
